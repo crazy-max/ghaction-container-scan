@@ -16,6 +16,7 @@ ___
 
 * [Usage](#usage)
   * [Scan image](#scan-image)
+  * [Scan multiple platforms](#scan-multiple-platforms)
   * [Scan tarball](#scan-tarball)
   * [Severity threshold](#severity-threshold)
   * [GitHub annotations](#github-annotations)
@@ -58,6 +59,33 @@ jobs:
         uses: crazy-max/ghaction-container-scan@v4
         with:
           image: user/app:latest
+```
+
+### Scan multiple platforms
+
+Set `TRIVY_PLATFORM` on the scan step to select a platform from a published
+image index. For example, use `linux/arm64` to scan an ARM64 image on an
+amd64 runner.
+
+Trivy scans one platform per invocation. To scan several platforms in one
+workflow run, list the platforms your image publishes in a job matrix.
+
+```yaml
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux/amd64, linux/arm64]
+    steps:
+      -
+        name: Scan for vulnerabilities
+        uses: crazy-max/ghaction-container-scan@v4
+        with:
+          image: user/app:latest
+        env:
+          TRIVY_PLATFORM: ${{ matrix.platform }}
 ```
 
 ### Scan tarball
