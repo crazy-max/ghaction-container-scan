@@ -46,14 +46,14 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "esbuild": "^0.28.2",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "generate-license-file": "^4.2.5",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "typescript": "~6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }
 }
